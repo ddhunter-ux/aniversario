@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Feliz Aniversario</title>
+<style>
+body,html{margin:0;padding:0;overflow:hidden;font-family:'Segoe UI',sans-serif;}
+#pantalla1,#pantalla2{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+#pantalla2{display:none;background:rgba(0,0,0,0.4);}
+.banner{position:absolute;top:0;width:100%;text-align:center;font-size:32px;padding:10px;color:#fff;text-shadow:0 0 10px #ff77ff;}
+#pregunta{font-size:28px;color:#fff;margin-top:80px;text-shadow:0 0 8px #ff99ff;}
+.btn{padding:15px 35px;margin:20px;font-size:22px;border:none;border-radius:12px;cursor:pointer;animation:pulso 1.8s infinite;}
+@keyframes pulso {0%{transform:scale(1);}50%{transform:scale(1.07);}100%{transform:scale(1);}}
+#si{background:#ff4fa6;color:white;}
+#no{background:#6666ff;color:white;position:absolute;}
+#slideshow{width:90%;max-width:500px;height:50%;background:#000;display:flex;align-items:center;justify-content:center;}
+#slideshow img{width:100%;height:100%;object-fit:contain;}
+#tituloFotos{color:#fff;font-size:24px;margin-top:20px;text-shadow:0 0 10px pink;}
+#videoFondo{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
+.fondoSvg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;opacity:0.8;}
+</style>
+</head>
+<body>
+
+<video id="videoFondo" autoplay muted loop>
+<source src="video.mp4" type="video/mp4">
+</video>
+
+<svg class="fondoSvg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+<rect width="390" height="844" fill="#a3d0ff"/>
+<circle cx="195" cy="600" r="160" fill="#f7cfe5"/>
+<rect x="150" y="500" width="90" height="160" rx="20" fill="#ffdddd"/>
+</svg>
+
+<div id="pantalla1">
+<div class="banner">FELIZ 2DO ANIVERSARIO ❤️</div>
+<div id="pregunta">¿QUIERES SEGUIR SIENDO MI NOVIA?</div>
+<button id="si" class="btn">SI</button>
+<button id="no" class="btn">NO</button>
+</div>
+
+<div id="pantalla2">
+<div class="banner">FELIZ 2DO ANIVERSARIO ❤️</div>
+<div id="slideshow"><img id="fotoActual" src="foto1.jpg"></div>
+<div id="tituloFotos">LAS MARAVILLOSAS AVENTURAS DE ISA Y DAVID 💖✨</div>
+</div>
+
+<audio id="musica" src="TU_MUSICA.mp3"></audio>
+
+<script>
+let noBtn=document.getElementById("no");
+document.addEventListener("mousemove",e=>{
+let r=noBtn.getBoundingClientRect();
+let dx=e.clientX-(r.left+r.width/2);
+let dy=e.clientY-(r.top+r.height/2);
+let dist=Math.sqrt(dx*dx+dy*dy);
+if(dist<120){
+noBtn.style.left=(Math.random()*80+10)+"%";
+noBtn.style.top=(Math.random()*70+20)+"%";
+noBtn.style.transform="scale(0.8)";
+}
+});
+noBtn.addEventListener("click",()=>{
+noBtn.style.display="none";
+});
+document.getElementById("si").onclick=()=>{
+document.getElementById("pantalla1").style.display="none";
+document.getElementById("pantalla2").style.display="flex";
+document.getElementById("musica").play();
+};
+
+let fotos=[];
+for(let i=1;i<=20;i++)fotos.push("foto"+i+".jpg");
+let idx=0;
+setInterval(()=>{
+idx=(idx+1)%fotos.length;
+document.getElementById("fotoActual").src=fotos[idx];
+},2000);
+</script>
+
+</body>
+</html>
